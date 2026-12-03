@@ -3,17 +3,17 @@
 class Faber < Formula
   desc "Faber programming language compiler and build tool"
   homepage "https://faberlang.dev"
-  version "1.28.0"
+  version "1.30.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/faberlang/releases/releases/download/faber-v1.28.0/faber-v1.28.0-aarch64-apple-darwin.tar.gz"
-    sha256 "56c447f9414ab2690145361f73c86735cd4189df2e98f90130cc91a0f7a0f015"
+    url "https://github.com/faberlang/releases/releases/download/faber-v1.30.0/faber-v1.30.0-aarch64-apple-darwin.tar.gz"
+    sha256 "15fa6af5ac0aee5a19a5108b15a8987f5e85d61a723fcbbe7b66445352642068"
   elsif OS.linux? && Hardware::CPU.intel?
-    url "https://github.com/faberlang/releases/releases/download/faber-v1.28.0/faber-v1.28.0-x86_64-unknown-linux-gnu.tar.gz"
-    sha256 "6b76b995eed08761da70e51034c145e659c479c2262d90c599925af9babd912d"
+    url "https://github.com/faberlang/releases/releases/download/faber-v1.30.0/faber-v1.30.0-x86_64-unknown-linux-gnu.tar.gz"
+    sha256 "73dae2ca67c92a37c07f0dfde69abf12492598fc5d369235499e6a56a4fab4f1"
   else
-    odie "faber 1.28.0 publishes binaries for: aarch64-apple-darwin, x86_64-unknown-linux-gnu"
+    odie "faber 1.30.0 publishes binaries for: aarch64-apple-darwin, x86_64-unknown-linux-gnu"
   end
 
   def install
