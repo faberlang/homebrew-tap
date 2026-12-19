@@ -3,33 +3,22 @@
 class Faber < Formula
   desc "Faber programming language compiler and build tool"
   homepage "https://faberlang.org"
-  version "1.38.0"
+  version "1.39.0"
   license any_of: ["MIT", "Apache-2.0"]
 
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-aarch64-apple-darwin.tar.gz"
-    sha256 "39dbc4d8d6e3aaaadd0b7484c4f807a70c91ef63d817c86ec34a2f932469f742"
-    resource "faber-device-runtime" do
-      url "https://github.com/faberlang/releases/releases/download/faber-device-runtime-v1.38.0/faber-device-runtime-v1.38.0-aarch64-apple-darwin.tar.gz"
-      sha256 "0c046a72b3c828270fcb1333eafbeabd83393304c6e3ba4c902f919e1266cef3"
-    end
+    url "https://github.com/faberlang/releases/releases/download/faber-v1.39.0/faber-v1.39.0-aarch64-apple-darwin.tar.gz"
+    sha256 "6045a6b4d10d20eb32371d842b274c4604ae295a7b6460739ebcf3fafb36df95"
   elsif OS.linux? && Hardware::CPU.intel?
-    url "https://github.com/faberlang/releases/releases/download/faber-v1.38.0/faber-v1.38.0-x86_64-unknown-linux-gnu.tar.gz"
-    sha256 "67b9c58fee5b4191f3895263176be42d0f9a22b1e56fff3074ab6d34ab5af7dd"
-    resource "faber-device-runtime" do
-      url "https://github.com/faberlang/releases/releases/download/faber-device-runtime-v1.38.0/faber-device-runtime-v1.38.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "14a1181768e6f78d6b001b2321af52ea4f8c524869936e93bcd83d68fdd8fabc"
-    end
+    url "https://github.com/faberlang/releases/releases/download/faber-v1.39.0/faber-v1.39.0-x86_64-unknown-linux-gnu.tar.gz"
+    sha256 "1deee33e97820d30ed6a526eb384f1d8f2d9d2b9f7df2173a5c3d76c551b8666"
   else
-    odie "faber 1.38.0 publishes binaries for: aarch64-apple-darwin, x86_64-unknown-linux-gnu"
+    odie "faber 1.39.0 publishes binaries for: aarch64-apple-darwin, x86_64-unknown-linux-gnu"
   end
 
   def install
     # Homebrew enters the archive's single top-level directory (bin/).
     bin.install File.exist?("bin/faber") ? "bin/faber" : "faber"
-    resource("faber-device-runtime").stage do
-      bin.install File.exist?("bin/faber-device-runtime") ? "bin/faber-device-runtime" : "faber-device-runtime"
-    end
   end
 
   test do
